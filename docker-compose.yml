@@ -1,0 +1,28 @@
+services:
+  node-express:
+    image: kenki100/2026node-express-mongodb:latest
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - /Users/ken_lee/practice/hexschool/Node-Enterprise/docker-express-sample-mongo/dist-live:/usr/local/app/dist
+    depends_on:
+      - mongodb
+    environment:
+      MONGODB_URL: ${COMPOSE_DB_URL} # 套用的環境變數 : .env 檔案設定的環境變數
+    networks:
+      - node-network
+    expose: 
+      - 3000
+  mongodb:
+    restart: always
+    image: mongo
+    volumes:
+      - mongodbdata:/data/db
+    networks:
+      - node-network
+networks:
+  node-network:
+
+volumes:
+  mongodbdata:
